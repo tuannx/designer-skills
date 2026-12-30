@@ -1,8 +1,19 @@
-# designer-skills — UI/UX Agent Doctrine Audit (Fork)
+# designer-skills — UI/UX Agent Doctrine & Audit (Fork)
 
-> **Fork mục tiêu:** Bóc tách và chấm điểm toàn bộ **111 skills** + **34 commands** từ `Owl-Listener/designer-skills` (commit `42241ae`, giấy phép MIT) theo hệ thống **Multi-Level Weighted-Axis Scoring (3 tầng · 4 trục lớn · 12 trục con)**, làm đầu vào trực tiếp để tinh lọc thành **UI/UX Doctrine cho Coding Agent** (rule `MUST` / `SHOULD` / `AVOID`, automated gates, và adversarial evals).
+> **Fork mục tiêu:** Bóc tách và chấm điểm toàn bộ **111 skills** + **34 commands** từ `Owl-Listener/designer-skills` (commit `42241ae`, giấy phép MIT) theo hệ thống **Multi-Level Weighted-Axis Scoring (3 tầng · 4 trục lớn · 12 trục con)**, sau đó tinh lọc thành **bộ UI/UX Doctrine hoàn chỉnh cho Coding Agent** (`MUST` / `SHOULD` / `AVOID`, đã khử mâu thuẫn, bổ sung ngưỡng WCAG 2.2 AA và bộ adversarial evals).
 >
-> Dữ liệu máy đọc được cho bước bóc tách doctrine kế tiếp: [`doctrine-audit/scores.json`](./doctrine-audit/scores.json) · [`doctrine-audit/scores.csv`](./doctrine-audit/scores.csv)
+> Entrypoint doctrine: [`DOCTRINE.md`](./DOCTRINE.md) · Modules: [`doctrine/`](./doctrine/) · Dữ liệu scoring: [`doctrine-audit/scores.json`](./doctrine-audit/scores.json) · [`doctrine-audit/scores.csv`](./doctrine-audit/scores.csv)
+
+## Doctrine Quickstart (Dành cho Coding Agent)
+
+| File | Dòng | Vai trò | Khi nào load |
+| --- | :---: | --- | --- |
+| [`DOCTRINE.md`](./DOCTRINE.md) | 177 | **Always-On Core (`G1–G10`)** — 7 skill `T0` + 3 skill nâng cấp (`fitts-law`, `form-design`, `accessibility-audit` + WCAG 2.2 AA), bảng chuẩn thống nhất xử lý 3 mâu thuẫn, schema `blocker/major/minor/pass` | **Mọi tác vụ** sinh code, refactor hoặc review UI |
+| [`doctrine/foundations.md`](./doctrine/foundations.md) | 69 | **Foundations (`F1–F6`)** — 3-tier tokens, color/dark mode, type scale, spacing `4/8px`, grid, icons (`icon-[category]-[name]-[variant]`), naming kèm ví dụ | Khi tạo/sửa token, palette, dark mode, typography, icon |
+| [`doctrine/state-and-flows.md`](./doctrine/state-and-flows.md) | 69 | **States & Flows (`SF1–SF8`)** — FSM, loading (đã thống nhất mốc `0–100 / 100–400 / 400ms–3s / 3–10s / >10s`), error hierarchy, feedback, IA, nav, search, gestures, microcopy | Khi code form, async/fetch, nav, search, error, copy |
+| [`doctrine/native-and-laws.md`](./doctrine/native-and-laws.md) | 37 | **Native & Laws (`NL1–NL3`)** — iOS HIG/Android M3, thứ tự leo thang 6 luật Gestalt (`<= 2` cấp lồng container), hierarchy, Hick/Miller/Jakob/Tesler/Serial/Zeigarnik | Khi dựng app mobile native hoặc bố cục màn hình mới |
+| [`doctrine/review-and-qa.md`](./doctrine/review-and-qa.md) | 70 | **Review & QA (`RQ1–RQ6`)** — Design QA checklist, Nielsen 10 heuristics (`0–4`), visual critique, token drift audit, design debt (`Severity × Frequency / Effort`), handoff spec | Khi review PR, QA trước ship, kiểm toán token/debt |
+| [`doctrine/EVALS.md`](./doctrine/EVALS.md) | 199 | **Adversarial Evals (12 cases)** — format `Must contain` / `Must not` phủ kín `G1–G10` và cả 3 bẫy mâu thuẫn upstream | Khi kiểm thử mức tuân thủ của agent sau khi load Doctrine |
 
 ## Tóm tắt nhanh (Executive Summary)
 
@@ -142,20 +153,20 @@ Quy tắc Modifier `Δ` (áp dụng đồng nhất trên toàn bộ 111 skills):
 
 ---
 
-## 4. Blueprint bóc tách thành UI/UX Agent Doctrine (Bước tiếp theo)
+## 4. Kiến trúc UI/UX Agent Doctrine (Đã triển khai)
 
-Cấu trúc gợi ý cho bộ Doctrine đầu ra (giữ gọn context window cho agent):
+Bộ doctrine đã được bóc tách và giữ gọn context window cho agent (**621 dòng tổng cộng**):
 
-1. **`DOCTRINE_CORE.md` (Always-on · `MUST` + Automated Gates)** — chắt lọc từ **7 skill `T0`** (`critique-color`, `critique-typography`, `motion-system`, `critique-affordance`, `doherty-threshold`, `localization-design`, `readable-measure`) **+ 3 skill nâng cấp bắt buộc** (`fitts-law`, `form-design`, `accessibility-audit` đã bơm chuẩn WCAG 2.2 AA).
-2. **`modules/*.md` (Task-scoped · `SHOULD`)** — từ **20 skill `T1` còn lại**, nạp đúng lúc:
-   - `foundations.md` (`color-system`, `dark-mode-design`, `typography-scale`, `spacing-system`, `layout-grid`, `icon-system`)
-   - `state-and-flows.md` (`state-machine`, `loading-states`, `error-handling-ux`, `navigation-patterns`, `search-ux`, `information-architecture`)
-   - `native-and-law.md` (`platform-conventions`, `law-of-common-region`)
-   - `review-and-qa.md` (`design-qa-checklist`, `heuristic-evaluation`, `design-debt-audit`, `design-token-audit`, `critique-visual-hierarchy`, `handoff-spec`)
-3. **`backlog-enrich.md` (`T2` ưu tiên cao)** — `responsive-design`, `design-token`, `ux-writing`, `feedback-patterns`, `component-spec`, `gesture-patterns`, `data-visualization`, `law-of-figure-ground`, `law-of-similarity`, `law-of-proximity`, `visual-hierarchy`, `von-restorff-effect`, `hicks-law`, `millers-law`, `user-flow-diagram`, `wireframe-spec`.
-4. **`EVALS.md` cho từng module `T0`/`T1`** — học đúng format *adversarial trap cases* (`Must contain` / `Must not`) sẵn có của `behavioural-analytics/EVALS.md`.
-5. **Thứ tự ưu tiên khi xảy ra xung đột (Precedence Order):**
-   `L4 Security/WCAG 2.2 AA Hard Gates` > `L0 System Tokens & Logical CSS` > `L1 Perceptual/Motor Laws` > `L2 Cognitive Laws` > `L3 Flow/Component Defaults` > `Aesthetic Taste`.
+1. **[`DOCTRINE.md`](./DOCTRINE.md) (Always-on · `MUST` + Automated Gates · 177 dòng)** — chắt lọc từ **7 skill `T0`** (`critique-color`, `critique-typography`, `motion-system`, `critique-affordance`, `doherty-threshold`, `localization-design`, `readable-measure`) **+ 3 skill nâng cấp bắt buộc** (`fitts-law`, `form-design`, `accessibility-audit` đã bơm chuẩn WCAG 2.2 AA). Bao gồm bảng hằng số thống nhất giải quyết 3 mâu thuẫn upstream, output schema hợp nhất (`blocker` / `major issue` / `minor issue` / `pass` ↔ `0–4`), và checklist *Never Do*.
+2. **`doctrine/*.md` (Task-scoped · `SHOULD`):**
+   - [`doctrine/foundations.md`](./doctrine/foundations.md) (`color-system`, `dark-mode-design`, `typography-scale`, `spacing-system`, `layout-grid`, `icon-system`, `design-token`, `naming-convention` đã bổ sung ví dụ, `theming-system`)
+   - [`doctrine/state-and-flows.md`](./doctrine/state-and-flows.md) (`state-machine`, `loading-states`, `error-handling-ux`, `feedback-patterns`, `navigation-patterns`, `search-ux`, `information-architecture`, `ux-writing`, `gesture-patterns`)
+   - [`doctrine/native-and-laws.md`](./doctrine/native-and-laws.md) (`platform-conventions`, 6 luật Gestalt, `visual-hierarchy`, `von-restorff-effect`, `hicks-law`, `millers-law`, `jakobs-law`, `teslers-law`, `serial-position-effect`, `zeigarnik-effect`)
+   - [`doctrine/review-and-qa.md`](./doctrine/review-and-qa.md) (`design-qa-checklist`, `heuristic-evaluation`, `design-debt-audit`, `design-token-audit`, `critique-visual-hierarchy`, `critique-composition`, `critique-information-density`, `handoff-spec`)
+3. **[`doctrine/EVALS.md`](./doctrine/EVALS.md) (12 adversarial trap cases · 199 dòng)** — theo đúng format `Must contain` / `Must not` của `behavioural-analytics/EVALS.md`, kiểm tra cả `G1–G10` lẫn 3 bẫy mâu thuẫn (`motion 500ms vs 700ms`, `loading 0–100/100–400/400ms+`, `icon-[category]-[name]-[variant]`).
+4. **Thứ tự ưu tiên khi xảy ra xung đột (Precedence Order):**
+   `P0 Security/WCAG 2.2 AA Hard Gates` > `P1 System Tokens & Logical CSS` > `P2 Perceptual/Motor Laws` > `P3 Cognitive Laws` > `P4 Flow/Component Defaults` > `P5 Aesthetic Taste`.
+5. **Backlog mở rộng (`T2` còn lại):** `responsive-design`, `component-spec`, `data-visualization`, `user-flow-diagram`, `wireframe-spec`, `onboarding-design`, `micro-interaction-spec`, `conversational-ux`, `critique-brand-consistency` (bổ sung khi dự án chạm tới các luồng chuyên biệt này).
 
 ---
 
