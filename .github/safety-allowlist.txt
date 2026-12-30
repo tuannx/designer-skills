@@ -14,6 +14,8 @@
 # --- This project and its sibling collections
 link: github.com/owl-listener
 link: marieclairedean.substack.com
+link: raw.githubusercontent.com/tuannx/designer-skills
+link: github.com/tuannx/designer-skills
 
 # --- The runtimes these skills are written for
 link: docs.anthropic.com

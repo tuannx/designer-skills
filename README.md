@@ -2,7 +2,7 @@
 
 > **Fork mục tiêu:** Bóc tách và chấm điểm toàn bộ **111 skills** + **34 commands** từ `Owl-Listener/designer-skills` (commit `42241ae`, giấy phép MIT) theo hệ thống **Multi-Level Weighted-Axis Scoring (3 tầng · 4 trục lớn · 12 trục con)**, sau đó tinh lọc thành **bộ UI/UX Doctrine v2 (First-Principles) cho Coding Agent** — nêu rõ **WHY gốc**, **7 trừu tượng hóa phổ quát**, motion/transitions đa tầng, anti-slop redline, SVG/logo craft, minimalism reuse và blind review (đã khử mâu thuẫn, kèm WCAG 2.2 AA & 20 adversarial evals).
 >
-> Entrypoint doctrine: [`DOCTRINE.md`](./DOCTRINE.md) · Modules: [`doctrine/`](./doctrine/) · Dữ liệu scoring: [`doctrine-audit/scores.json`](./doctrine-audit/scores.json) · [`doctrine-audit/scores.csv`](./doctrine-audit/scores.csv)
+> Entrypoint doctrine: [`DOCTRINE.md`](./DOCTRINE.md) · LLM index: [`llms.txt`](./llms.txt) · Modules: [`doctrine/`](./doctrine/) · Dữ liệu scoring: [`doctrine-audit/scores.json`](./doctrine-audit/scores.json) · [`doctrine-audit/scores.csv`](./doctrine-audit/scores.csv)
 
 ## Doctrine Quickstart (Dành cho Coding Agent)
 

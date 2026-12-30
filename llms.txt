@@ -1,0 +1,39 @@
+# UI/UX Engineering Doctrine v2 (`tuannx/designer-skills`)
+
+> Conflict-free, first-principles UI/UX rules for coding agents, grounded in 7 universal abstractions (root WHY), WCAG 2.2 AA gates, anti-slop redlining, 5-tier motion choreography, accessible SVG/diagram & brand-mark craft, reuse minimalism, and zero-context blind review. Distilled from 111 scored skills (`Owl-Listener/designer-skills`, MIT) plus 10 supplemental design/motion/workflow references.
+
+## How to Load
+
+1. Always load **`DOCTRINE.md`** first (always-on `G1–G10` gates, 7 root WHY abstractions, Pre-Edit Gate, 7 reconciled constants, unified `blocker/major issue/minor issue/pass` schema).
+2. Load only the task-scoped module(s) under `doctrine/` matching your task to keep context lean.
+3. Run a fresh zero-context ("Goldfish") review (`RQ8`) against the real diff/rendered UI before shipping major changes or specs.
+4. Precedence when rules conflict: `P0 Safety/WCAG 2.2 AA & Static-First` > `P1 Tokens, Geometry & Logical CSS` > `P2 Perceptual, Optical & Motor Physics` > `P3 Cognitive Ergonomics & Deletion First` > `P4 Flows, Idioms & Craft Defaults` > `P5 Aesthetic Taste`.
+
+## Core (Always-On)
+
+- [DOCTRINE.md](https://raw.githubusercontent.com/tuannx/designer-skills/main/DOCTRINE.md): v2 First-Principles Core (243 lines) — 7 Universal Abstractions (`Attention Conservation`, `Deletion & Reuse`, `Causal Order`, `Static-First State-Complete`, `Physical/Motor/Temporal Fidelity`, `Optical & Geometric Honesty`, `Low Working-Memory Friction & Blind Review`), Pre-Edit Gate (`5-line Direction`, `Template Test`, 9-pass order `Spacing → Color → Icons → Copy → Type → Layout → Details → Visuals → Motion`), 7 canonical constants, `G1–G10` `MUST` gates, output schema, Never Do list, and source attribution.
+
+## Task-Scoped Modules
+
+- [Foundations (`F1–F8`)](https://raw.githubusercontent.com/tuannx/designer-skills/main/doctrine/foundations.md): 117 lines — 3-tier tokens, WCAG-verified `Graphite`/`Warm`/`Ink` neutral ramps & semantic colors, `400/500/600` type & `tabular-nums`, `4px` spacing & nested radius (`r_inner = max(4px, r_outer - pad)`), aligned line icons, brand marks/logos (`F7`), editorial diagrams & accessible SVG contract (`F8`). Load when editing tokens, palettes, dark mode, typography, icons, logos, or diagrams.
+- [States, Flows, Copy & Motion (`SF1–SF9`)](https://raw.githubusercontent.com/tuannx/designer-skills/main/doctrine/state-and-flows.md): 96 lines — FSM modeling, 5 canonical loading tiers (`0–100 / 100–400 / 400ms–3s / 3–10s / >10s`), error hierarchy, feedback, IA/nav, search, gestures, action-first microcopy (`SF8`), and 5-tier motion ladder (`SF9`: CSS micro-UI → GSAP timelines/`quickTo`/ScrollTrigger/`useGSAP`/`matchMedia` → static-first animated diagrams → `pixelfx` wind-up/hit-stop/seeded RNG → HyperFrames seekable/`frame.md`). Load when building forms, async flows, copy, animations, scroll effects, VFX, or video.
+- [Native, Laws & Minimalism (`NL1–NL4`)](https://raw.githubusercontent.com/tuannx/designer-skills/main/doctrine/native-and-laws.md): 53 lines — iOS HIG/Android M3 conventions, 6 Gestalt laws (`<= 2` nesting levels), Hick/Miller/Jakob/Tesler/Serial/Zeigarnik, and Minimum-Complete-Change reuse ladder & anti-convergence Template Test (`NL4`). Load for native mobile UI, page composition, or before building custom widgets.
+- [Review, Anti-Slop & Blind QA (`RQ1–RQ8`)](https://raw.githubusercontent.com/tuannx/designer-skills/main/doctrine/review-and-qa.md): 87 lines — Design QA checklist, Nielsen 10 heuristics (`0–4`), visual critiques, token drift audit, design debt (`Severity × Frequency / Effort`), handoff spec, 9-pass anti-slop redline with honest `Heavy/Light/No slop` triage (`RQ7`), and zero-context Goldfish blind review (`RQ8`). Load when reviewing PRs, specs, screens, or running pre-ship QA.
+
+## Verification & Evals
+
+- [EVALS.md](https://raw.githubusercontent.com/tuannx/designer-skills/main/doctrine/EVALS.md): 329 lines — 20 adversarial trap cases (`Must contain` / `Must not`) covering `G1–G10`, canonical conflicts, purple-gradient slop, Template Test, shouty copy/type, `transition-all`/delay chains/ScrollTrigger leaks, weightless/unseeded VFX, over-dense/inaccessible SVG diagrams, `<text>` gradient logos, overbuilt custom date pickers, and Goldfish blind review / no-slop restraint.
+
+## Optional (Audit & Upstream Catalog)
+
+- [README.md](https://raw.githubusercontent.com/tuannx/designer-skills/main/README.md): Vietnamese overview, 3-level weighted-axis rubric (`A` 30%, `V` 25%, `I` 25%, `C` 20%), conflict analysis, and full 111-skill scoring table.
+- [INDEX.md](https://raw.githubusercontent.com/tuannx/designer-skills/main/INDEX.md): Upstream directory index of the 9 plugins, 111 skills, and 34 commands.
+- [doctrine-audit/scores.json](https://raw.githubusercontent.com/tuannx/designer-skills/main/doctrine-audit/scores.json): Machine-readable audit scores for all 111 skills.
+- [doctrine-audit/scores.csv](https://raw.githubusercontent.com/tuannx/designer-skills/main/doctrine-audit/scores.csv): Spreadsheet export of the 111-skill audit scores.
+- [Repository](https://github.com/tuannx/designer-skills): GitHub source repository (`PUBLIC`, branch `main`).
+
+## License & Attribution
+
+- Base pack: `Owl-Listener/designer-skills` (`42241ae`), MIT.
+- Adapted/distilled anti-slop, neutral ramp, nested radius, direction, and RTL rules from `github.com/heydamir/unslop` by Damir Sokolovsky (`@heydamir`), **CC BY 4.0** (`creativecommons.org/licenses/by/4.0/`).
+- Additional sources credited in `DOCTRINE.md` §5: `logo-design-skill`, `gsap-skills`, `pixelfx`, `hyperframes`, `diagram-design`, `ponytail`, `elephant-goldfish-model`, `i-have-adhd` (`Agent-Reach` noted as out-of-scope CLI tooling).
